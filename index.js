@@ -3,12 +3,12 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-
+const app = express();
 const connectDB = require("./db/connect");
 const userRouter = require("./Routes/userRouter");
 const bookRouter = require("./Routes/bookRouter");
 
-const app = express(); console.log("INDEX.JS ACTIF");
+
 
 // Middlewares
 app.use(cors());
@@ -24,9 +24,7 @@ app.get("/", (req, res) => {
 // Routes
 app.use("/users", userRouter);
 app.use("/books", bookRouter);
-app.get("/test-server", (req, res) => {
-  res.json({ message: "Serveur correct !" });
-});
+
 // Route 404
 app.use((req, res) => {
   res.status(404).json({

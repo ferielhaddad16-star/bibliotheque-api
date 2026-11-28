@@ -9,10 +9,6 @@ const {
 
 const authMiddleware = require("../middleware/authMiddleware");
 
-// Test
-router.get("/test", (req, res) => {
-  res.json({ message: "User Router fonctionne !" });
-});
 
 // Routes utilisateurs
 router.post("/register", register);

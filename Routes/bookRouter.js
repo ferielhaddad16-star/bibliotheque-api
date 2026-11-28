@@ -5,11 +5,7 @@ const {
 const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
-router.get("/test", (req, res) => {
-  res.status(200).json({
-    message: "Book Router fonctionne !"
-  });
-});
+
 router.get("/", getBooks);
 router.get("/:id", getBookById);
 router.post("/", authMiddleware, createBook);
